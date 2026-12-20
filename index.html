@@ -1392,10 +1392,92 @@ html[data-lang="en"] .only-ja{display:none}
 .privacy[open] summary::after{content:" ▴"}
 .privacy p{font-size:12.5px;color:var(--sub);line-height:1.85;margin:10px 0 0}
 .privacy p:last-child{margin-bottom:4px}
+
+/* ===== ハンバーガーメニュー（左ドロワー） =====
+   JSが動かない環境ではボタンもメニューも表示しない */
+#menu-btn,.drawer,.drawer-overlay{display:none}
+html.js #menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:12px;z-index:95;
+  width:46px;height:46px;min-height:46px;padding:0;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow);
+  -webkit-tap-highlight-color:transparent}
+#menu-btn span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);
+  transition:transform .25s ease,opacity .2s ease}
+#menu-btn:hover{border-color:var(--sky-deep)}
+#menu-btn:hover span{background:var(--sky-deep)}
+body.drawer-open #menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.drawer-open #menu-btn span:nth-child(2){opacity:0}
+body.drawer-open #menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+html.js .drawer-overlay{display:block;position:fixed;inset:0;z-index:85;
+  background:rgba(10,22,40,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
+html.js .drawer{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:90;
+  width:min(324px,87vw);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);border-right:1px solid var(--line);
+  box-shadow:24px 0 60px rgba(10,30,60,.22);
+  padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-105%);visibility:hidden;
+  transition:transform .28s ease,visibility 0s linear .28s}
+body.drawer-open .drawer{transform:none;visibility:visible;transition:transform .28s ease}
+body.drawer-open{overflow:hidden}
+.drawer-head{margin-left:46px}
+.drawer-site{margin:2px 0 0;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;
+  font-size:19px;font-weight:800;line-height:1.35}
+.drawer-site .accent{color:var(--sky-deep)} .drawer-site .dot{color:var(--red)}
+.drawer-desc{margin:7px 0 0;font-size:12.5px;color:var(--sub);line-height:1.75}
+.drawer-crumb{margin:18px 0 2px;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;font-size:13px;color:var(--sub);line-height:1.6}
+.crumb-label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sky-deep)}
+.crumb-path{display:flex;align-items:center;gap:7px;margin-top:2px}
+.crumb-path b{color:var(--ink)}
+.d-sec{margin:18px 4px 6px;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.08em}
+.d-nav{list-style:none;margin:0;padding:0}
+.d-nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  border:0;background:transparent;border-radius:12px;padding:12px;min-height:48px;
+  font-size:15px;font-weight:800;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.d-nav-item:hover{background:var(--card2)}
+.d-nav-main{flex:1 1 auto;min-width:0}
+.d-nav-sub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--sub);line-height:1.5}
+.d-chev{flex:0 0 auto;color:var(--sub);font-size:17px;line-height:1}
+.d-now{display:none;flex:0 0 auto;background:var(--sky-deep);color:#fff;
+  font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.d-nav-item[aria-current="page"]{background:rgba(61,155,233,.15);color:var(--sky-deep);
+  box-shadow:inset 4px 0 0 var(--sky-deep)}
+.d-nav-item[aria-current="page"] .d-now{display:inline-block}
+.d-nav-item[aria-current="page"] .d-chev{color:var(--sky-deep)}
+.d-nav-link{font-size:14px;font-weight:700;padding:11px 12px;min-height:44px}
+.drawer-foot{margin:auto 0 0;padding-top:16px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--sub);line-height:1.75}
+#menu-btn:focus-visible,.d-nav-item:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.layout{scroll-margin-top:10px}
+@media (max-width:640px){html.js .util-bar{justify-content:flex-end;padding-left:54px}}
 </style>
 
 </head>
 <body>
+<button id="menu-btn" type="button" aria-label="メニューを開く / Open menu" aria-expanded="false" aria-controls="site-drawer"><span></span><span></span><span></span></button>
+<div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+<nav class="drawer" id="site-drawer" aria-label="サイトメニュー / Site menu" aria-hidden="true">
+  <div class="drawer-head">
+    <p class="drawer-site" data-en="Mafumafu Live Setlists">まふまふ <span class="accent">ライブセトリ</span><span class="dot">.</span></p>
+    <p class="drawer-desc" data-en="An unofficial fan site archiving Mafumafu&#x27;s live setlists, including After the Rain and Somausa shows.">まふまふの歴代ライブのセトリをまとめた非公式ファンサイトです。After the Rain・そまうさの公演も収録しています。</p>
+  </div>
+  <p class="drawer-crumb"><span class="crumb-label" data-en="You are here">いま見ているページ</span><span class="crumb-path"><span data-en="Home">ホーム</span><span aria-hidden="true">›</span><b id="drawer-current" data-en="Lives">ライブ一覧</b></span></p>
+  <p class="d-sec" data-en="Contents">コンテンツ</p>
+  <ul class="d-nav">
+    <li><button class="d-nav-item" type="button" data-drawer-tab="lives" aria-current="page"><span class="d-nav-main"><span data-en="Lives">ライブ一覧</span><span class="d-nav-sub" data-en="Setlists of past and upcoming shows">過去・予定ライブのセトリ</span></span><span class="d-now" data-en="Now viewing">表示中</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+    <li><button class="d-nav-item" type="button" data-drawer-tab="ranking"><span class="d-nav-main"><span data-en="Ranking">ランキング</span><span class="d-nav-sub" data-en="Songs ranked by times performed live">歌唱回数の多い曲順</span></span><span class="d-now" data-en="Now viewing">表示中</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+    <li><button class="d-nav-item" type="button" data-drawer-tab="unperformed"><span class="d-nav-main"><span data-en="Unperformed">未披露曲</span><span class="d-nav-sub" data-en="Released songs never performed live">発表済みでライブ未披露の曲</span></span><span class="d-now" data-en="Now viewing">表示中</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+    <li><button class="d-nav-item" type="button" data-drawer-tab="venues"><span class="d-nav-main"><span data-en="Venue map">会場マップ</span><span class="d-nav-sub" data-en="Live venues on a map of Japan">ライブ会場を地図で見る</span></span><span class="d-now" data-en="Now viewing">表示中</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+    <li><button class="d-nav-item" type="button" data-drawer-tab="stats"><span class="d-nav-main"><span data-en="Stats">統計</span><span class="d-nav-sub" data-en="First performances, yearly charts and more">初披露・年別グラフなどの集計</span></span><span class="d-now" data-en="Now viewing">表示中</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+  </ul>
+  <p class="d-sec" data-en="Site">サイト</p>
+  <ul class="d-nav">
+    <li><button class="d-nav-item d-nav-link" type="button" data-drawer-go="top"><span class="d-nav-main" data-en="Back to top">トップへ戻る</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+    <li><button class="d-nav-item d-nav-link" type="button" data-drawer-go="privacy"><span class="d-nav-main" data-en="Updates &amp; Privacy Policy">更新履歴・プライバシーポリシー</span><span class="d-chev" aria-hidden="true">›</span></button></li>
+  </ul>
+  <p class="drawer-foot" data-en="Unofficial fan site. Compiled from public sources; some information may be incorrect.">非公式ファンサイトです。公開情報をもとにまとめた記録のため、内容に誤りがある場合があります。</p>
+</nav>
 <div class="wrap" id="top">
 
   <div class="util-bar"><div class="util-group" role="group" aria-label="言語 / Language"><button id="lang-toggle" type="button">English</button></div><div class="util-group" role="group" aria-label="文字サイズ / Text size"><span class="util-label" data-en="Text size">文字サイズ</span><button class="font-btn" type="button" data-font="small" aria-pressed="false" data-en="S">小</button><button class="font-btn" type="button" data-font="standard" aria-pressed="true" data-en="M">標準</button><button class="font-btn" type="button" data-font="large" aria-pressed="false" data-en="L">大</button></div><button id="theme-toggle" type="button" aria-pressed="false" aria-label="ダークモード切り替え"><span class="tt-icon tt-moon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.7.7 0 0 0-.9-.9 10.2 10.2 0 1 0 12.6 12.6.7.7 0 0 0-.9-.9z" fill="currentColor"/></svg></span><span class="tt-icon tt-sun"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tt-label">ダーク</span></button></div>
@@ -4616,6 +4698,93 @@ if (ssInput && ssResults){
 }
 
 applyLang(lang, false);
+})();
+</script>
+
+<script>
+/* ===== ハンバーガーメニュー（左ドロワー） ===== */
+(function(){
+"use strict";
+var btn = document.getElementById("menu-btn"),
+    drawer = document.getElementById("site-drawer"),
+    overlay = document.getElementById("drawer-overlay");
+if (!btn || !drawer || !overlay) return;
+var NAMES = { lives:["ライブ一覧","Lives"], ranking:["ランキング","Ranking"],
+              unperformed:["未披露曲","Unperformed"], venues:["会場マップ","Venue map"],
+              stats:["統計","Stats"] };
+var current = document.getElementById("drawer-current");
+var items = Array.prototype.slice.call(drawer.querySelectorAll("[data-drawer-tab]"));
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var scrollBehavior = reduceMotion ? "auto" : "smooth";
+
+/* 今開いているタブをメニュー内の現在地表示に反映する */
+function syncCurrent(){
+  var checked = document.querySelector('input[name="main-tab"]:checked');
+  var key = checked ? checked.id.replace("tabradio-", "") : "lives";
+  items.forEach(function(it){
+    if (it.getAttribute("data-drawer-tab") === key) it.setAttribute("aria-current", "page");
+    else it.removeAttribute("aria-current");
+  });
+  if (current && NAMES[key]){
+    /* 言語切替（data-en / dataset.ja）でも現在地がずれないよう両方更新する */
+    current.dataset.ja = NAMES[key][0];
+    current.setAttribute("data-en", NAMES[key][1]);
+    current.textContent = document.documentElement.dataset.lang === "en" ? NAMES[key][1] : NAMES[key][0];
+  }
+}
+function setOpen(open){
+  document.body.classList.toggle("drawer-open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.setAttribute("aria-label", open ? "メニューを閉じる / Close menu" : "メニューを開く / Open menu");
+  drawer.setAttribute("aria-hidden", open ? "false" : "true");
+  if ("inert" in drawer) drawer.inert = !open;
+  if (open){
+    var target = drawer.querySelector('[aria-current="page"]') || items[0];
+    if (target) target.focus({ preventScroll:true });
+  } else {
+    btn.focus({ preventScroll:true });
+  }
+}
+btn.addEventListener("click", function(){
+  setOpen(!document.body.classList.contains("drawer-open"));
+});
+overlay.addEventListener("click", function(){ setOpen(false); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && document.body.classList.contains("drawer-open")) setOpen(false);
+});
+items.forEach(function(it){
+  it.addEventListener("click", function(){
+    var radio = document.getElementById("tabradio-" + it.getAttribute("data-drawer-tab"));
+    if (radio && !radio.checked){
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles:true }));
+    }
+    syncCurrent();
+    setOpen(false);
+    var layout = document.querySelector(".layout");
+    if (layout) layout.scrollIntoView({ behavior:scrollBehavior, block:"start" });
+  });
+});
+Array.prototype.forEach.call(drawer.querySelectorAll("[data-drawer-go]"), function(it){
+  it.addEventListener("click", function(){
+    setOpen(false);
+    if (it.getAttribute("data-drawer-go") === "privacy"){
+      var privacy = document.getElementById("privacy");
+      if (privacy){
+        privacy.open = true;
+        privacy.scrollIntoView({ behavior:scrollBehavior, block:"start" });
+        return;
+      }
+    }
+    window.scrollTo({ top:0, behavior:scrollBehavior });
+  });
+});
+/* 上部のタブで切り替えたときも現在地表示を追随させる */
+Array.prototype.forEach.call(document.querySelectorAll('input[name="main-tab"]'), function(r){
+  r.addEventListener("change", syncCurrent);
+});
+if ("inert" in drawer) drawer.inert = true;
+syncCurrent();
 })();
 </script>
 
