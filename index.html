@@ -1454,6 +1454,64 @@ body.drawer-open{overflow:hidden}
 #menu-btn:focus-visible,.d-nav-item:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .layout{scroll-margin-top:10px}
 @media (max-width:640px){html.js .util-bar{justify-content:flex-end;padding-left:54px}}
+
+/* ===== 文字の折り返し調整 =====
+   日本語は文節の切れ目で折り返し（word-break:auto-phrase）、
+   句読点や閉じ括弧が行頭に来ない厳密な禁則（line-break:strict）を適用する。
+   最終行に1語だけ残る折り返しは text-wrap:pretty で避ける。
+   未対応ブラウザでは通常の折り返しに戻るだけで、表示は崩れない。 */
+body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-wrap:pretty}
+/* 文節の塊として折り返したい短いフレーズ用 */
+.nb{display:inline-block;white-space:nowrap}
+/* overflow-wrap:anywhere は英単語・数字の途中でも切れてしまうため、
+   曲名・ライブ名・会場名などは「収まらないときだけ切る」break-word に戻す */
+.setlist .title,.rank-main b,.rank-detail,.song-card b,.rare-name,.rare-detail,
+.vrank-name,.venue-detail-head h3,.venue-name,.venue-lives li,.pos-box .t,
+.co-name,.credit,.rel-title,.rel-meta .src,.cd-name,.ss-title,.ss-sub{
+  overflow-wrap:break-word}
+/* 見出し・名前・短いラベルは行の長さをそろえ、1文字だけ次行に落ちないようにする */
+h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
+.song-card b,.rare-name,.venue-name,.vrank-name,.co-name,.rel-title,
+.tl-body b,.stat span,.match-stat span,.ss-title,.src,.rare-chip{
+  text-wrap:balance}
+/* ボタン・バッジ・チップ・数字は途中で切らず、塊ごと次の行へ送る */
+.tab,.subtab,.chip,.cat-badge,.ext-btn,.day-tag,.upcoming-badge,.sep-tag,
+.region-chip,.jump-chips a,.share-x,.more-btn,.back-label,.venue-back,
+.util-label,.util-group button,.cd-badge,.cd-days,.ss-badge,.venue-count,
+.live-count,.chip-count,.rel-date,.tl-date,.changelog time,
+.year-row .y,.year-row .n,.stat b,.match-stat b,.rank-count,.co-count,
+.pos-box .c,.vrank-count,.venue-lives .v-date,.attend-item .d{
+  white-space:nowrap}
+/* 長い発表元名などのバッジは、枠からはみ出さず中で折り返す */
+.src,.rare-chip{max-width:100%}
+/* グリッド・フレックスの中で文字がはみ出さないようにする */
+.stats,.match-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.attend-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.year-row{grid-template-columns:52px minmax(0,1fr) 64px}
+.stat,.match-stat,.attend-summary>*,.chip-name,.attend-item .t,
+.changelog span,.filter-row .chips,.venue-chip{min-width:0}
+.venue-chip{max-width:100%}
+.chip-name{overflow-wrap:break-word}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .year-row{grid-template-columns:44px minmax(0,1fr) 56px}
+}
+@media (max-width:560px){
+  .match-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 「予定」バッジのコントラスト修正。
+   .live-meta span の文字色・display:block がバッジ側より優先され、
+   青い帯の上にグレーの文字が乗って読めなくなっていたため、
+   セレクタを強めて白文字の小さなバッジとして表示する。 */
+.live-meta span.upcoming-badge{display:inline-block;background:#145f9e;color:#fff;
+  border:1px solid #145f9e;font-size:11.5px;line-height:1.6;vertical-align:1px}
+/* 次のライブ（カウントダウン）の白文字も、明るい側のグラデーションで
+   薄くならないよう背景を少し濃くする */
+.countdown{background:linear-gradient(120deg,#145f9e,#1a76ba 70%)}
+.cd-badge{background:rgba(8,47,84,.35);border-color:rgba(255,255,255,.75)}
+.cd-days{background:rgba(8,47,84,.28)}
+.cd-meta{opacity:1}
 </style>
 
 </head>
@@ -1489,8 +1547,8 @@ body.drawer-open{overflow:hidden}
     <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="note">LIVE SETLIST ARCHIVE</p>
     <h1>まふまふ <span class="accent">ライブセトリ</span><span class="dot">.</span></h1>
-    <p class="lead" data-en="What did he sing at that live? Which song has he performed the most? Setlists from Mafumafu&#x27;s solo shows, After the Rain and Somausa, from 2011 to December 2026.">あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふ単独公演はもちろん、After the Rainやそまうさのセットリストも、2011年から2026年12月までまとめました。</p>
-    <p class="fan-note" data-en="Unofficial fan site&lt;br&gt;*Compiled from public sources; some information may be incorrect.">非公式ファンサイトです<br>※公開情報をもとにまとめた記録のため、内容に誤りがある場合があります。</p>
+    <p class="lead" data-en="What did he sing at that live? Which song has he performed the most? Setlists from Mafumafu&#x27;s solo shows, After the Rain and Somausa, from 2011 to December 2026."><span class="nb">あのライブで何を歌ったか、</span><span class="nb">どの曲を一番歌ってきたか。</span><span class="nb">まふまふ単独公演はもちろん、</span><span class="nb">After the Rainや</span><span class="nb">そまうさのセットリストも、</span><span class="nb">2011年から2026年12月まで</span><span class="nb">まとめました。</span></p>
+    <p class="fan-note" data-en="Unofficial fan site&lt;br&gt;*Compiled from public sources; some information may be incorrect.">非公式ファンサイトです<br><span class="nb">※公開情報をもとにまとめた記録のため、</span><span class="nb">内容に誤りがある場合があります。</span></p>
     <div class="stats" id="stats"><div class="stat"><b>88<small data-en="">件</small></b><span data-en="Lives listed">掲載ライブ</span></div><div class="stat"><b>1,434<small data-en="">曲</small></b><span data-en="Total songs performed">延べ歌唱曲数</span></div><div class="stat"><b>358<small data-en="">曲</small></b><span data-en="Songs performed live">ライブで披露された曲</span></div><div class="stat"><b>192<small data-en="">曲</small></b><span data-en="Songs never performed live">ライブ未披露曲</span></div></div>
   </header>
 
