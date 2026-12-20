@@ -1332,7 +1332,7 @@ html[data-theme="dark"] #year-2013:checked~.year-filter-row #year-chips .chip[fo
 html[data-theme="dark"] #year-2012:checked~.year-filter-row #year-chips .chip[for="year-2012"],
 html[data-theme="dark"] #year-2011:checked~.year-filter-row #year-chips .chip[for="year-2011"]{background:var(--ink);border-color:var(--ink);color:#0e1626}
 
-/* ===== 言語・文字サイズ・サイト内検索・カウントダウン・プライバシー ===== */
+/* ===== 言語・文字サイズ・カウントダウン・プライバシー ===== */
 .util-bar{display:none}
 html.js .util-bar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px}
 .util-group{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);
@@ -1372,25 +1372,6 @@ html[data-lang="en"] .only-ja{display:none}
   .cd-days{margin-left:auto;padding:6px 13px}
   .cd-days b{font-size:27px}
 }
-.site-search{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);padding:16px 18px 14px}
-.site-search label{display:block;font-weight:800;font-size:15px;margin-bottom:9px}
-.site-search input{width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;
-  background:var(--card2);font-size:15.5px}
-.site-search input:focus{outline:2px solid var(--sky);outline-offset:1px}
-.ss-group{margin-top:14px}
-.ss-group h3{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.05em}
-.ss-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;
-  border-top:1px dashed var(--line);background:transparent;padding:10px 4px;min-height:44px}
-.ss-item:hover{background:var(--card2)}
-.ss-badge{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff}
-.ss-badge-live{background:var(--sky-deep)} .ss-badge-song{background:var(--mint)}
-.ss-badge-venue{background:var(--gold)} .ss-badge-upcoming{background:var(--red)}
-.ss-badge-released{background:var(--sub)}
-.ss-main{flex:1 1 auto;min-width:0}
-.ss-title{display:block;font-weight:700;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
-.ss-sub{display:block;font-size:12.5px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
-.ss-empty{margin:14px 0 4px;color:var(--sub);font-size:14px;text-align:center;padding:14px 0 6px}
 .search-flash{outline:3px solid var(--gold)!important;outline-offset:3px;border-radius:10px}
 .privacy{background:var(--card);border:1px solid var(--line);border-radius:18px;
   padding:14px 22px;margin-top:14px}
@@ -1472,17 +1453,17 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-wrap
    曲名・ライブ名・会場名などは「収まらないときだけ切る」break-word に戻す */
 .setlist .title,.rank-main b,.rank-detail,.song-card b,.rare-name,.rare-detail,
 .vrank-name,.venue-detail-head h3,.venue-name,.venue-lives li,.pos-box .t,
-.co-name,.credit,.rel-title,.rel-meta .src,.cd-name,.ss-title,.ss-sub{
+.co-name,.credit,.rel-title,.rel-meta .src,.cd-name{
   overflow-wrap:break-word}
 /* 見出し・名前・短いラベルは行の長さをそろえ、1文字だけ次行に落ちないようにする */
 h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
 .song-card b,.rare-name,.venue-name,.vrank-name,.co-name,.rel-title,
-.tl-body b,.stat span,.match-stat span,.ss-title,.src,.rare-chip{
+.tl-body b,.stat span,.match-stat span,.src,.rare-chip{
   text-wrap:balance}
 /* ボタン・バッジ・チップ・数字は途中で切らず、塊ごと次の行へ送る */
 .tab,.subtab,.chip,.cat-badge,.ext-btn,.day-tag,.upcoming-badge,.sep-tag,
 .region-chip,.jump-chips a,.share-x,.more-btn,.back-label,.venue-back,
-.util-label,.util-group button,.cd-badge,.cd-days,.ss-badge,.venue-count,
+.util-label,.util-group button,.cd-badge,.cd-days,.venue-count,
 .live-count,.chip-count,.rel-date,.tl-date,.changelog time,
 .year-row .y,.year-row .n,.stat b,.match-stat b,.rank-count,.co-count,
 .pos-box .c,.vrank-count,.venue-lives .v-date,.attend-item .d{
@@ -1591,7 +1572,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
 .live-meta{min-width:0}
 .live-meta b,.live-meta span{overflow-wrap:break-word}
 .rank-detail,.venue-lives li,.attend-item .t,.tl-body b,.tl-body span,
-.ss-title,.ss-sub,.cd-name,.cd-meta,.changelog span{overflow-wrap:break-word}
+.cd-name,.cd-meta,.changelog span{overflow-wrap:break-word}
 .attend-item .t,.changelog span{flex:1 1 auto;min-width:0}
 .venue-stats span,.cat-badge,.upcoming-badge,.sep-tag{word-break:keep-all}
 .sort-select,.rel-select-row select{max-width:100%}
@@ -1649,7 +1630,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
     <div class="stats" id="stats"><div class="stat"><b>88<small data-en="">件</small></b><span data-en="Lives listed">掲載ライブ</span></div><div class="stat"><b>1,434<small data-en="">曲</small></b><span data-en="Total songs performed">延べ歌唱曲数</span></div><div class="stat"><b>358<small data-en="">曲</small></b><span data-en="Songs performed live">ライブで披露された曲</span></div><div class="stat"><b>192<small data-en="">曲</small></b><span data-en="Songs never performed live">ライブ未披露曲</span></div></div>
   </header>
 
-  <section class="top-tools" aria-label="次のライブとサイト内検索">
+  <section class="top-tools" aria-label="次のライブ">
     <button class="countdown" id="countdown" type="button">
       <span class="cd-badge" data-en="Next live">次のライブ</span>
       <span class="cd-body">
@@ -1658,11 +1639,6 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
       </span>
       <span class="cd-days" id="cd-days" hidden></span>
     </button>
-    <div class="site-search js-only">
-      <label for="site-search-input" data-en="Search this site">サイト内検索</label>
-      <input id="site-search-input" type="search" placeholder="曲名・ライブ名・会場名で検索" data-en-ph="Search songs, lives and venues" aria-label="サイト内検索" autocomplete="off">
-      <div id="site-search-results" hidden></div>
-    </div>
   </section>
 
   <div class="layout">
@@ -4511,14 +4487,12 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab, .subtab"), functio
 </script>
 
 <script>
-/* ===== 言語切替・文字サイズ・カウントダウン・サイト内検索 ===== */
+/* ===== 言語切替・文字サイズ・カウントダウン ===== */
 (function(){
 "use strict";
 var root = document.documentElement;
 var lang = root.dataset.lang === "en" ? "en" : "ja";
 function t(ja, en){ return lang === "en" ? en : ja; }
-function esc(x){ return String(x).replace(/[&<>"']/g, function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
 /* --- 言語 --- */
 var i18nEls = Array.prototype.slice.call(document.querySelectorAll("[data-en]"));
@@ -4662,39 +4636,6 @@ function scrollToEl(el){
   var y = el.getBoundingClientRect().top + window.scrollY - 130;
   window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
 }
-function setSearchValue(id, value){
-  var input = document.getElementById(id);
-  if (!input) return;
-  input.value = value;
-  input.dispatchEvent(new Event("input", {bubbles:true}));
-}
-function goLive(query, songName){
-  checkRadio("tabradio-lives");
-  checkRadio("livesradio-past");
-  checkRadio("cat-all");
-  checkRadio("year-all");
-  setSearchValue("live-search", query);
-  setTimeout(function(){
-    var items = document.querySelectorAll("#live-list details.live");
-    var target = items[0] || null;
-    if (songName){
-      for (var i = 0; i < items.length; i++){
-        if (items[i].textContent.indexOf(songName) >= 0){ target = items[i]; break; }
-      }
-    }
-    if (!target){ scrollToEl(document.getElementById("panel-lives")); return; }
-    target.open = true;
-    var focusEl = target;
-    if (songName){
-      var lis = target.querySelectorAll(".setlist li");
-      for (var j = 0; j < lis.length; j++){
-        if (lis[j].textContent.indexOf(songName) >= 0){ focusEl = lis[j]; break; }
-      }
-    }
-    scrollToEl(focusEl);
-    flash(focusEl);
-  }, 60);
-}
 function goUpcoming(name){
   checkRadio("tabradio-lives");
   checkRadio("livesradio-upcoming");
@@ -4708,185 +4649,12 @@ function goUpcoming(name){
     flash(target);
   }, 60);
 }
-function goVenue(id){
-  checkRadio("tabradio-venues");
-  checkRadio("venueradio-list");
-  setTimeout(function(){
-    var el = document.getElementById(id);
-    if (el && el.tagName === "DETAILS") el.open = true;
-    scrollToEl(el || document.getElementById("panel-venues"));
-    flash(el);
-  }, 60);
-}
-function goReleased(name){
-  checkRadio("tabradio-ranking");
-  checkRadio("rankradio-released");
-  setSearchValue("released-search", name);
-  setTimeout(function(){
-    var first = document.querySelector("#released-list .rel-item, #released-list li");
-    scrollToEl(first || document.getElementById("panel-ranking"));
-    flash(first);
-  }, 60);
-}
 if (cdBtn) cdBtn.addEventListener("click", function(){
   var today = jstToday();
   for (var i = 0; i < UPCOMING.length; i++){
     if (parseDate(UPCOMING[i].end) >= today){ goUpcoming(UPCOMING[i].name); return; }
   }
 });
-
-/* --- サイト内検索 --- */
-function norm(str){
-  return String(str || "").toLowerCase()
-    .replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); })
-    .replace(/[\s・･\-ー~〜～!！?？.,、。/／()（）「」『』【】:：;；'"’“”]/g, "");
-}
-function cleanSong(row){
-  var name = String(row || "").trim().replace(/^\d{1,2}[.．、]\s*/, "");
-  var prev;
-  do {
-    prev = name;
-    name = name.replace(/\s*[（(][^（）()]*[）)]\s*$/, "").trim();
-  } while (name !== prev);
-  return name;
-}
-var searchIndex = null;
-function buildIndex(){
-  if (searchIndex) return searchIndex;
-  var lives = [], songs = {}, venues = [], released = [];
-  if (typeof LIVES !== "undefined"){
-    LIVES.forEach(function(lv){
-      lives.push({type:"live", title:lv.t,
-                  sub:lv.d + " ／ " + (lv.p ? lv.p + "公演・" : "") + lv.v,
-                  hay:norm(lv.t + " " + (lv.p ? lv.p + "公演 " : "") + lv.v + " " + lv.d),
-                  query:lv.t});
-      (lv.s || []).forEach(function(sec){
-        (sec[2] || []).forEach(function(row){
-          var name = cleanSong(row);
-          if (!name) return;
-          var key = norm(name);
-          if (!songs[key]) songs[key] = {type:"song", title:name, count:0, lives:{}, hay:key};
-          if (!songs[key].lives[lv.t + lv.d]){
-            songs[key].lives[lv.t + lv.d] = true;
-            songs[key].count++;
-          }
-        });
-      });
-    });
-  }
-  UPCOMING.forEach(function(u){
-    lives.push({type:"upcoming", title:u.name, sub:u.metaJa,
-                hay:norm(u.name + " " + u.venue), query:u.name});
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(".venue-item"), function(el){
-    var nameEl = el.querySelector(".venue-name");
-    if (!nameEl || !el.id) return;
-    var countEl = el.querySelector(".venue-count");
-    venues.push({type:"venue", title:nameEl.textContent.trim(),
-                 sub:countEl ? countEl.textContent.trim() : "",
-                 hay:norm(nameEl.textContent), id:el.id});
-  });
-  if (typeof RELEASED !== "undefined"){
-    var seen = {};
-    RELEASED.forEach(function(r){
-      var name = Array.isArray(r) ? r[0] : r;
-      if (!name) return;
-      var key = norm(name);
-      if (seen[key] || songs[key]) return;
-      seen[key] = true;
-      released.push({type:"released", title:name, hay:key, query:name});
-    });
-  }
-  searchIndex = {lives:lives, songs:Object.keys(songs).map(function(k){ return songs[k]; }),
-                 venues:venues, released:released};
-  return searchIndex;
-}
-var ssInput = document.getElementById("site-search-input");
-var ssResults = document.getElementById("site-search-results");
-var currentResults = [];
-var TYPE_LABEL = {
-  live:["ライブ", "Live"], upcoming:["ライブ予定", "Upcoming"],
-  song:["曲", "Song"], venue:["会場", "Venue"], released:["発表済みの曲", "Released song"]
-};
-function matchList(list, q, limit){
-  var hits = [];
-  list.forEach(function(item){
-    var pos = item.hay.indexOf(q);
-    if (pos < 0) return;
-    hits.push({item:item, score:(pos === 0 ? 0 : 1) * 10000 + item.title.length});
-  });
-  hits.sort(function(a, b){ return a.score - b.score; });
-  return {total:hits.length, items:hits.slice(0, limit).map(function(h){ return h.item; })};
-}
-function resultSub(item){
-  if (item.type === "song"){
-    return lang === "en"
-      ? "Performed at " + item.count + (item.count === 1 ? " live" : " lives")
-      : item.count + "公演で披露";
-  }
-  if (item.type === "released") return t("発表した曲一覧で見る", "See in the released songs list");
-  return item.sub || "";
-}
-function runSearch(){
-  var raw = ssInput.value.trim();
-  var q = norm(raw);
-  currentResults = [];
-  if (!q){ ssResults.hidden = true; ssResults.innerHTML = ""; return; }
-  var idx = buildIndex();
-  var groups = [
-    {label:t("ライブ", "Lives"), res:matchList(idx.lives, q, 8)},
-    {label:t("曲", "Songs"), res:matchList(idx.songs, q, 8)},
-    {label:t("会場", "Venues"), res:matchList(idx.venues, q, 5)},
-    {label:t("発表済みの曲", "Released songs"), res:matchList(idx.released, q, 5)}
-  ];
-  var htmlOut = "";
-  groups.forEach(function(g){
-    if (!g.res.total) return;
-    htmlOut += '<div class="ss-group"><h3>' + esc(g.label) + "（" + g.res.total + "）</h3>";
-    g.res.items.forEach(function(item){
-      var n = currentResults.length;
-      currentResults.push(item);
-      htmlOut += '<button class="ss-item" type="button" data-ss="' + n + '">' +
-        '<span class="ss-badge ss-badge-' + item.type + '">' +
-        esc(t(TYPE_LABEL[item.type][0], TYPE_LABEL[item.type][1])) + "</span>" +
-        '<span class="ss-main"><span class="ss-title">' + esc(item.title) + "</span>" +
-        '<span class="ss-sub">' + esc(resultSub(item)) + "</span></span></button>";
-    });
-    htmlOut += "</div>";
-  });
-  if (!htmlOut){
-    htmlOut = '<p class="ss-empty">' +
-      t("見つかりませんでした。別の言葉で試してみてください。",
-        "No results. Try another keyword.") + "</p>";
-  }
-  ssResults.innerHTML = htmlOut;
-  ssResults.hidden = false;
-}
-function openResult(item){
-  if (!item) return;
-  ssResults.hidden = true;
-  if (item.type === "live") goLive(item.query, null);
-  else if (item.type === "upcoming") goUpcoming(item.title);
-  else if (item.type === "song") goLive(item.title, item.title);
-  else if (item.type === "venue") goVenue(item.id);
-  else if (item.type === "released") goReleased(item.title);
-}
-if (ssInput && ssResults){
-  var timer = null;
-  ssInput.addEventListener("input", function(){
-    clearTimeout(timer);
-    timer = setTimeout(runSearch, 120);
-  });
-  ssInput.addEventListener("focus", function(){ buildIndex(); });
-  ssInput.addEventListener("keydown", function(e){
-    if (e.key === "Enter"){ e.preventDefault(); runSearch(); openResult(currentResults[0]); }
-    if (e.key === "Escape"){ ssInput.value = ""; runSearch(); }
-  });
-  ssResults.addEventListener("click", function(e){
-    var btn = e.target.closest ? e.target.closest("[data-ss]") : null;
-    if (btn) openResult(currentResults[+btn.getAttribute("data-ss")]);
-  });
-}
 
 applyLang(lang, false);
 })();
