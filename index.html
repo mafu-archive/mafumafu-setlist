@@ -1171,22 +1171,19 @@ body{font-size:15.5px;line-height:1.75}
 #unperf-source-chips .chip[aria-pressed="true"]{
   background:var(--sky-deep);border-color:var(--sky-deep);color:#fff}
 .rel-child-row{margin-left:24px;padding-left:16px;border-left:2px solid var(--line)}
-.rel-grandchild-row{margin-left:48px}
 .rel-child-row .filter-label{flex:0 0 118px}
 .rel-child-row .filter-label small{display:block;margin-top:3px;
   font-size:11px;font-weight:700;color:var(--sub);line-height:1.45}
 @media (max-width:560px){
   .rel-hierarchy{padding:12px 12px 4px}
   .rel-child-row{margin-left:10px;padding-left:12px}
-  .rel-grandchild-row{margin-left:20px}
   .rel-child-row .filter-label{flex:none}
 }
 /* カテゴリ等、他の絞り込み条件で0件になるチップは薄くして押せなくする */
 #released-source-chips .chip:disabled,
 #released-category-chips .chip:disabled,
 #unperf-source-chips .chip:disabled,
-#unperf-category-chips .chip:disabled,
-#unperf-vocal-chips .chip:disabled{opacity:.45;cursor:default}
+#unperf-category-chips .chip:disabled{opacity:.45;cursor:default}
 
 /* ===== シェアボタン・更新履歴・テーマ切り替え ===== */
 .site-foot{max-width:880px;margin:34px auto 0}
@@ -1756,7 +1753,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
         </div>
         <div class="subpanel rank-sub-released">
         <h3 id="released-sec" data-en="All released songs">過去に発表した曲の一覧</h3>
-        <p class="desc" data-en="All 482 songs released so far. Choose a source (YouTube / Niconico / albums) first, then narrow down by category. You can also filter by album or songwriter (for cover songs); songs released on multiple platforms appear in each filter (singles and digital singles are not counted as albums). Self-covers and songs under the After the Rain / Soramafuurasaka names count as originals (except two collaboration songs), and cover songs sung in collaborations count as covers. The buttons below song titles link to official videos.">これまでに発表した全482曲の一覧です。まず発表元（YouTube／ニコニコ動画／アルバム収録）を選び、その中でカテゴリを絞り込めます。アルバム名・作詞作曲者（歌ってみた曲）でも絞り込めます（複数の媒体で発表された曲は、それぞれの絞り込みに含まれます。「アルバム収録」にシングル・配信シングルは含みません）。セルフカバーとAfter the Rain／そらまふうらさか名義の曲はオリジナルに含め（「僕らの平成大作戦」「メルヘラトキシン」はコラボに含め）、コラボで歌った歌ってみた曲は歌ってみたに含めています。曲名の下のボタンは公式動画へのリンクです。</p>
+        <p class="desc" data-en="All 482 songs released so far.">これまでに発表した全482曲の一覧です。</p>
         <input class="search js-only" id="released-search" type="search" placeholder="曲名・アルバム名・作詞作曲者で検索" aria-label="発表した曲を検索" data-en-ph="Search by song, album or songwriter">
         <div class="rel-hierarchy js-only">
         <div class="filter-row rel-parent-row"><span class="filter-label" data-en="Source">発表元</span><div class="chips" id="released-source-chips"><button type="button" class="chip" data-value="all" aria-pressed="true">すべて（482）</button><button type="button" class="chip" data-value="yt" aria-pressed="false">YouTube（215）</button><button type="button" class="chip" data-value="nico" aria-pressed="false">ニコニコ動画（215）</button><button type="button" class="chip" data-value="album" aria-pressed="false">アルバム収録（230）</button></div></div>
@@ -2425,7 +2422,6 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
         <div class="rel-hierarchy js-only">
         <div class="filter-row rel-parent-row"><span class="filter-label" data-en="Source">発表元</span><div class="chips" id="unperf-source-chips"><button class="chip" data-value="すべて" aria-pressed="true">すべて（192）</button><button class="chip" data-value="YouTube" aria-pressed="false">YouTube（90）</button><button class="chip" data-value="ニコニコ" aria-pressed="false">ニコニコ動画（73）</button><button class="chip" data-value="アルバム等" aria-pressed="false">アルバム・シングル・配信（85）</button></div></div>
         <div class="filter-row rel-child-row"><span class="filter-label">↳ カテゴリ<small id="unperf-cat-scope">すべての発表元の中で</small></span><div class="chips" id="unperf-category-chips"><button class="chip" data-value="すべて" aria-pressed="true">すべて（192）</button><button class="chip" data-value="オリジナル" aria-pressed="false">オリジナル（56）</button><button class="chip" data-value="歌ってみた" aria-pressed="false">歌ってみた（127）</button><button class="chip" data-value="コラボ" aria-pressed="false">コラボ（9）</button></div></div>
-        <div class="filter-row rel-child-row rel-grandchild-row"><span class="filter-label">↳ 歌唱形態<small id="unperf-vocal-scope">すべての中で</small></span><div class="chips" id="unperf-vocal-chips"><button class="chip" data-value="すべて" aria-pressed="true">すべて（192）</button><button class="chip" data-value="本人のみ" aria-pressed="false">本人のみ（143）</button><button class="chip" data-value="コラボ・ユニット" aria-pressed="false">コラボ・ユニット（49）</button></div></div>
         </div>
         <div class="sort-row js-only">
           <label for="unperf-sort">並び順</label>
@@ -3651,7 +3647,6 @@ function sourceBadge(s){
   var label = s === "ニコニコ" ? "ニコニコ動画" : s;
   return '<span class="src ' + cls + '">' + esc(label) + "</span>";
 }
-function isCollabUnit(song){ return song.vocal === "コラボ" || song.unit; }
 
 document.getElementById("unperformed-summary").innerHTML =
   '<div class="match-stats">' +
@@ -3664,10 +3659,9 @@ document.getElementById("unperformed-summary").innerHTML =
   '<p class="rate-caption">対象曲<b>' + targetSongs.length + "曲</b>のうち、ライブで披露されたのは<b>" + matchRate +
   "%</b>（披露済み" + performedMasterSongs.length + "曲／未披露 " + unperformedSongs.length + "曲）です。</p>";
 
-var unperfState = { source:"すべて", category:"すべて", vocal:"すべて", search:"", sort:"new", limit:48 };
+var unperfState = { source:"すべて", category:"すべて", search:"", sort:"new", limit:48 };
 var SOURCE_FILTERS = ["すべて", "YouTube", "ニコニコ", "アルバム等"];
 var CATEGORY_FILTERS = ["すべて", "オリジナル", "歌ってみた", "コラボ"];
-var VOCAL_FILTERS = ["すべて", "本人のみ", "コラボ・ユニット"];
 
 function chipRow(id, options, active, countFn, onPick){
   var box = document.getElementById(id);
@@ -3683,21 +3677,19 @@ function chipRow(id, options, active, countFn, onPick){
     btn.addEventListener("click", function(){ onPick(btn.dataset.value); });
   });
 }
-/* 発表元（親）→カテゴリ（子）→歌唱形態（孫）の階層絞り込み。
+/* 発表元（親）→カテゴリ（子）の階層絞り込み。
    親の件数は子の選択に左右されず、子の件数は親の選択範囲内で数える
    （検索との併用分はどの段の件数にも反映する）。 */
-function unperfMatch(s, source, category, vocal){
+function unperfMatch(s, source, category){
   if (source !== "すべて" && sourceTypes(s).indexOf(source) === -1) return false;
   if (category !== "すべて" && s.category !== category) return false;
-  if (vocal === "コラボ・ユニット" && !isCollabUnit(s)) return false;
-  if (vocal === "本人のみ" && isCollabUnit(s)) return false;
   if (unperfState.search &&
       (s.title + " " + s.sources.join(" ") + (s.atr ? " After the Rain" : "")).indexOf(unperfState.search) === -1) return false;
   return true;
 }
-function unperfCount(source, category, vocal){
+function unperfCount(source, category){
   return unperformedSongs.filter(function(s){
-    return unperfMatch(s, source, category, vocal);
+    return unperfMatch(s, source, category);
   }).length;
 }
 function unperfSourceLabel(v){
@@ -3705,31 +3697,20 @@ function unperfSourceLabel(v){
 }
 function renderUnperfChips(){
   chipRow("unperf-source-chips", SOURCE_FILTERS, unperfState.source, function(o){
-    return unperfCount(o, "すべて", "すべて");
+    return unperfCount(o, "すべて");
   }, function(v){
-    /* 親を切り替えたら子・孫は「すべて」に戻す */
-    if (v !== unperfState.source){ unperfState.category = "すべて"; unperfState.vocal = "すべて"; }
+    /* 親を切り替えたら子は「すべて」に戻す */
+    if (v !== unperfState.source) unperfState.category = "すべて";
     unperfState.source = v; unperfState.limit = 48; renderUnperformed();
   });
   chipRow("unperf-category-chips", CATEGORY_FILTERS, unperfState.category, function(o){
-    return unperfCount(unperfState.source, o, "すべて");
+    return unperfCount(unperfState.source, o);
   }, function(v){
-    if (v !== unperfState.category) unperfState.vocal = "すべて";
     unperfState.category = v; unperfState.limit = 48; renderUnperformed();
   });
-  chipRow("unperf-vocal-chips", VOCAL_FILTERS, unperfState.vocal, function(o){
-    return unperfCount(unperfState.source, unperfState.category, o);
-  }, function(v){ unperfState.vocal = v; unperfState.limit = 48; renderUnperformed(); });
   var catScope = document.getElementById("unperf-cat-scope");
   if (catScope) catScope.textContent = unperfState.source === "すべて"
     ? "すべての発表元の中で" : unperfSourceLabel(unperfState.source) + "の中で";
-  var vocalScope = document.getElementById("unperf-vocal-scope");
-  if (vocalScope){
-    var parts = [];
-    if (unperfState.source !== "すべて") parts.push(unperfSourceLabel(unperfState.source));
-    if (unperfState.category !== "すべて") parts.push(unperfState.category);
-    vocalScope.textContent = (parts.length ? parts.join("・") : "すべて") + "の中で";
-  }
 }
 document.getElementById("unperf-search").addEventListener("input", function(e){
   unperfState.search = e.target.value.trim(); unperfState.limit = 48; renderUnperformed();
@@ -3760,7 +3741,7 @@ function songCardHTML(song){
 function renderUnperformed(){
   renderUnperfChips();
   var list = unperformedSongs.filter(function(s){
-    return unperfMatch(s, unperfState.source, unperfState.category, unperfState.vocal);
+    return unperfMatch(s, unperfState.source, unperfState.category);
   });
   list.sort(function(a, b){
     if (unperfState.sort === "title") return a.title.localeCompare(b.title, "ja");
