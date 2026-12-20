@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="google-site-verification" content="RLuS6ToOLQdB5c7nz95gzvojfsOa1I6_LreWM1hM8r0" />
 <title>まふまふ ライブセトリ｜歴代セットリストまとめ（非公式）</title>
-<meta name="description" content="まふまふの歴代ライブのセトリ（セットリスト）をまとめた非公式ファンサイト。単独公演に加え、After the Rain・そまうさの公演、歌唱回数ランキング、ライブ未披露曲、会場マップ、統計まで見られます。">
+<meta name="description" content="あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふの歴代セトリを集計した非公式サイトです。">
 <link rel="canonical" href="https://mafu-archive.github.io/mafumafu-setlist/">
 <meta name="theme-color" content="#eef3f9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f8fdd'/%3E%3Cpath d='M42 12v26.2a9 9 0 1 1-4-7.6V20l14-4v14.2a9 9 0 1 1-4-7.6V12z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -14,15 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="まふまふライブセトリ">
 <meta property="og:title" content="まふまふ ライブセトリ｜歴代セットリストまとめ（非公式）">
-<meta property="og:description" content="まふまふの歴代ライブのセトリ（セットリスト）をまとめた非公式ファンサイト。単独公演に加え、After the Rain・そまうさの公演、歌唱回数ランキング、ライブ未披露曲、会場マップ、統計まで見られます。">
+<meta property="og:description" content="あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふの歴代セトリを集計した非公式サイトです。">
 <meta property="og:url" content="https://mafu-archive.github.io/mafumafu-setlist/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="まふまふ ライブセトリ｜歴代セットリストまとめ（非公式）">
-<meta name="twitter:description" content="まふまふの歴代ライブのセトリ（セットリスト）をまとめた非公式ファンサイト。単独公演に加え、After the Rain・そまうさの公演、歌唱回数ランキング、ライブ未披露曲、会場マップ、統計まで見られます。">
+<meta name="twitter:description" content="あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふの歴代セトリを集計した非公式サイトです。">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"まふまふライブセトリ","alternateName":"まふまふ歴代ライブセットリストまとめ","url":"https://mafu-archive.github.io/mafumafu-setlist/","inLanguage":"ja","description":"まふまふの歴代ライブのセトリ（セットリスト）をまとめた非公式ファンサイト。単独公演に加え、After the Rain・そまうさの公演、歌唱回数ランキング、ライブ未披露曲、会場マップ、統計まで見られます。"},
+{"@type":"WebSite","name":"まふまふライブセトリ","alternateName":"まふまふ歴代ライブセットリストまとめ","url":"https://mafu-archive.github.io/mafumafu-setlist/","inLanguage":"ja","description":"あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふの歴代セトリを集計した非公式サイトです。"},
 {"@type":"WebPage","name":"まふまふ ライブセトリ｜歴代セットリストまとめ（非公式）","url":"https://mafu-archive.github.io/mafumafu-setlist/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"まふまふライブセトリ","url":"https://mafu-archive.github.io/mafumafu-setlist/"},"about":[{"@type":"Thing","name":"まふまふ"},{"@type":"Thing","name":"After the Rain"},{"@type":"Thing","name":"ライブのセットリスト"}]}
 ]}
 </script>
@@ -1500,6 +1500,98 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
   .match-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* 曲名まわりの並びを全タブで統一する。
+   曲名（＋注記）→作詞作曲クレジット→YouTube／ニコニコ動画ボタンの順にし、
+   ボタンが曲名の横に付いたり次行に落ちたりするばらつきをなくす。
+   日付ラベルと（アンコール）等の注記は、途中で切らず塊のまま次行へ送る。
+   長い複合ラベルだけ「・」「／」や空白の切れ目で折り返す。 */
+.alt-date,.setlist .anno,.day-tag,.src,.song-card .date{
+  word-break:keep-all;overflow-wrap:break-word}
+.day-tag{white-space:normal;text-align:center;max-width:100%}
+.ext-links{margin-left:0;max-width:100%}
+
+/* ライブ一覧のセトリ */
+.setlist li{align-items:flex-start;padding-top:9px;padding-bottom:9px}
+.setlist .num{align-self:flex-start;margin-top:1px}
+.setlist .title{display:flex;flex-wrap:wrap;align-items:center;
+  column-gap:7px;row-gap:5px}
+.setlist .title>*{min-width:0;max-width:100%}
+.setlist .song-link{overflow-wrap:break-word}
+.setlist .anno,.setlist .day-tag{order:1}
+.setlist .day-tag{margin-left:0}
+.setlist .credit{flex:1 1 100%;order:2;margin-top:0}
+.setlist .ext-links{flex:1 1 100%;order:3;margin-left:0}
+/* 日替わり曲は日付ごとに1つの塊として並べる（スマホでは縦積み、
+   幅があるときは横並び）。区切りの「／」は塊分けで分かるため出さない。 */
+.setlist .title:has(>.alt-song){row-gap:12px}
+.alt-song{display:flex;flex-wrap:wrap;align-items:center;
+  column-gap:7px;row-gap:5px;flex:1 1 260px;min-width:0}
+.alt-song>*{min-width:0;max-width:100%}
+.alt-date{flex:0 1 auto;margin-right:0}
+.alt-song .anno{order:1}
+.alt-song .credit{flex:1 1 100%;order:2;margin-left:0}
+.alt-song .ext-links{flex:1 1 100%;order:3;margin-left:0}
+.alt-sep{display:none}
+.setlist .title:has(>.alt-song)>.anno{flex:1 1 100%;order:4}
+
+/* ランキング（発表した曲一覧も同じ順序） */
+.rank-main{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rank-title{display:contents}
+.rank-title b{order:1;max-width:100%}
+.rank-main .credit{order:2;margin-top:0}
+.rank-title .ext-links{order:3}
+.rank-main .bar{order:4;align-self:stretch;margin-top:2px}
+.rel-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rel-head{display:contents}
+.rel-title{order:1;max-width:100%}
+.rel-item .credit{order:2;margin-top:0}
+.rel-head .ext-links{order:3}
+.rel-meta{order:4;align-self:stretch;margin-top:2px}
+.rel-meta .src{word-break:keep-all;overflow-wrap:break-word}
+
+/* 未披露曲カード */
+.song-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.song-card .disc{order:0;margin-bottom:4px}
+.song-card b{display:contents}
+.song-card b .song-link{order:1;max-width:100%;overflow-wrap:break-word}
+.song-card .credit{order:2;margin:0}
+.song-card .ext-links{order:3;margin-left:0}
+.song-card .date{order:4;margin:2px 0 0}
+.song-card .meta{order:5;align-self:stretch;margin-bottom:0}
+
+/* レア曲（1回だけ） */
+.rare-item>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  column-gap:8px;row-gap:6px;align-items:start}
+.rare-name{grid-column:1;grid-row:1}
+.rare-item .ext-links{grid-column:1;grid-row:2}
+.rare-chev{grid-column:2;grid-row:1;margin-top:3px}
+.rare-detail,.rare-detail b,.rare-detail span{overflow-wrap:break-word}
+
+/* 統計：1曲目・ラスト・アンコール、聴いた／まだ聴いていない曲チップ */
+.pos-box li{align-items:flex-start}
+.pos-box .t{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.pos-box .t .song-link{max-width:100%;overflow-wrap:break-word}
+.rare-chip.song-chip{display:inline-flex;flex-direction:column;
+  align-items:flex-start;gap:5px;max-width:100%;min-width:0}
+.chip-main{display:contents}
+.chip-main .song-link{order:1;max-width:100%;overflow-wrap:break-word}
+.chip-main>span:not(.ext-links){order:2;word-break:keep-all;overflow-wrap:break-word}
+.rare-chip.song-chip .credit{order:3;margin-top:0}
+.chip-main .ext-links{order:4}
+
+/* その他の一覧でも、短いラベルや日付が途中で切れないようにする */
+.tab,.subtab,.chip,.region-chip,.jump-chips a,.more-btn{
+  white-space:normal;word-break:keep-all;overflow-wrap:break-word;
+  max-width:100%;text-align:center;line-height:1.45}
+.live-meta{min-width:0}
+.live-meta b,.live-meta span{overflow-wrap:break-word}
+.rank-detail,.venue-lives li,.attend-item .t,.tl-body b,.tl-body span,
+.ss-title,.ss-sub,.cd-name,.cd-meta,.changelog span{overflow-wrap:break-word}
+.attend-item .t,.changelog span{flex:1 1 auto;min-width:0}
+.venue-stats span,.cat-badge,.upcoming-badge,.sep-tag{word-break:keep-all}
+.sort-select,.rel-select-row select{max-width:100%}
+.filter-row .chips{min-width:0}
+
 /* 「予定」バッジのコントラスト修正。
    .live-meta span の文字色・display:block がバッジ側より優先され、
    青い帯の上にグレーの文字が乗って読めなくなっていたため、
@@ -1683,7 +1775,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
         </div>
         <div class="subpanel rank-sub-released">
         <h3 id="released-sec" data-en="All released songs">過去に発表した曲の一覧</h3>
-        <p class="desc" data-en="All 482 songs released so far. Choose a source (YouTube / Niconico / albums) first, then narrow down by category. You can also filter by album or songwriter (for cover songs); songs released on multiple platforms appear in each filter (singles and digital singles are not counted as albums). Self-covers and songs under the After the Rain / Soramafuurasaka names count as originals (except two collaboration songs), and cover songs sung in collaborations count as covers. The buttons next to song titles link to official videos.">これまでに発表した全482曲の一覧です。まず発表元（YouTube／ニコニコ動画／アルバム収録）を選び、その中でカテゴリを絞り込めます。アルバム名・作詞作曲者（歌ってみた曲）でも絞り込めます（複数の媒体で発表された曲は、それぞれの絞り込みに含まれます。「アルバム収録」にシングル・配信シングルは含みません）。セルフカバーとAfter the Rain／そらまふうらさか名義の曲はオリジナルに含め（「僕らの平成大作戦」「メルヘラトキシン」はコラボに含め）、コラボで歌った歌ってみた曲は歌ってみたに含めています。曲名の横のボタンは公式動画へのリンクです。</p>
+        <p class="desc" data-en="All 482 songs released so far. Choose a source (YouTube / Niconico / albums) first, then narrow down by category. You can also filter by album or songwriter (for cover songs); songs released on multiple platforms appear in each filter (singles and digital singles are not counted as albums). Self-covers and songs under the After the Rain / Soramafuurasaka names count as originals (except two collaboration songs), and cover songs sung in collaborations count as covers. The buttons below song titles link to official videos.">これまでに発表した全482曲の一覧です。まず発表元（YouTube／ニコニコ動画／アルバム収録）を選び、その中でカテゴリを絞り込めます。アルバム名・作詞作曲者（歌ってみた曲）でも絞り込めます（複数の媒体で発表された曲は、それぞれの絞り込みに含まれます。「アルバム収録」にシングル・配信シングルは含みません）。セルフカバーとAfter the Rain／そらまふうらさか名義の曲はオリジナルに含め（「僕らの平成大作戦」「メルヘラトキシン」はコラボに含め）、コラボで歌った歌ってみた曲は歌ってみたに含めています。曲名の下のボタンは公式動画へのリンクです。</p>
         <input class="search js-only" id="released-search" type="search" placeholder="曲名・アルバム名・作詞作曲者で検索" aria-label="発表した曲を検索" data-en-ph="Search by song, album or songwriter">
         <div class="rel-hierarchy js-only">
         <div class="filter-row rel-parent-row"><span class="filter-label" data-en="Source">発表元</span><div class="chips" id="released-source-chips"><button type="button" class="chip" data-value="all" aria-pressed="true">すべて（482）</button><button type="button" class="chip" data-value="yt" aria-pressed="false">YouTube（215）</button><button type="button" class="chip" data-value="nico" aria-pressed="false">ニコニコ動画（215）</button><button type="button" class="chip" data-value="album" aria-pressed="false">アルバム収録（230）</button></div></div>
@@ -2430,7 +2522,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
   </div>
 
   <section class="site-foot" aria-label="シェアと更新履歴">
-    <p class="share-row"><a class="share-x" href="https://twitter.com/intent/tweet?text=%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%E3%81%AE%E6%AD%B4%E4%BB%A3%E3%83%A9%E3%82%A4%E3%83%96%E3%82%BB%E3%83%88%E3%83%AA%E3%82%92%E3%81%BE%E3%81%A8%E3%82%81%E3%81%9F%E9%9D%9E%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%E3%81%A7%E3%81%99%E3%80%82After%20the%20Rain%E3%83%BB%E3%81%9D%E3%81%BE%E3%81%86%E3%81%95%E3%81%AE%E5%85%AC%E6%BC%94%E3%82%84%E3%80%81%E6%AD%8C%E5%94%B1%E5%9B%9E%E6%95%B0%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E3%80%81%E3%83%A9%E3%82%A4%E3%83%96%E6%9C%AA%E6%8A%AB%E9%9C%B2%E6%9B%B2%E3%82%82%E8%A6%8B%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fmafu-archive.github.io%2Fmafumafu-setlist%2F" target="_blank" rel="noopener" aria-label="このサイトをX（Twitter）でシェアする（新しいタブ）"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z" fill="currentColor"/></svg><span data-en="Share on X">Xでシェア</span></a></p>
+    <p class="share-row"><a class="share-x" href="https://twitter.com/intent/tweet?text=%E3%81%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%81%A7%E4%BD%95%E3%82%92%E6%AD%8C%E3%81%A3%E3%81%9F%E3%81%8B%E3%80%81%E3%81%A9%E3%81%AE%E6%9B%B2%E3%82%92%E4%B8%80%E7%95%AA%E6%AD%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%E3%81%8B%E3%80%82%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%E3%81%AE%E6%AD%B4%E4%BB%A3%E3%82%BB%E3%83%88%E3%83%AA%E3%82%92%E9%9B%86%E8%A8%88%E3%81%97%E3%81%9F%E9%9D%9E%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88&amp;url=https%3A%2F%2Fmafu-archive.github.io%2Fmafumafu-setlist%2F" target="_blank" rel="noopener" aria-label="このサイトをX（Twitter）でシェアする（新しいタブ）"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.3 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z" fill="currentColor"/></svg><span data-en="Share on X">Xでシェア</span></a></p>
     <div class="changelog">
       <h2 data-en="Updates">更新履歴</h2>
       <ul>
@@ -2468,7 +2560,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
     </div>
   </section>
 
-  <footer data-en="Mafumafu Live Setlist Archive">まふまふライブセトリ記録</footer>
+  <footer data-en="Mafumafu Live Setlists">まふまふライブセトリ</footer>
 </div>
 
 <a id="to-top" href="#top" aria-label="上に戻る">↑</a>
@@ -2511,7 +2603,7 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
    曲名リンク: SONG_LINKS（2026-12-20再調査の公式動画対応表、全587曲中
    YouTube・ニコニコ両方172曲／YouTubeのみ275曲／ニコニコのみ49曲／
    どちらもなし91曲）。曲名はYouTube（無ければニコニコ）の公式動画へ
-   直接飛び、曲名の横には全タブ共通で、ある方だけ「YouTube」
+   直接飛び、曲名の下には全タブ共通で、ある方だけ「YouTube」
    「ニコニコ動画」ボタンを並べます（両方ある曲は両方、片方だけの
    曲は片方だけ）。公式動画が確認できない曲はリンクなしの通常
    テキストです（検索リンクは使いません）。ランキング・レア曲は
@@ -2783,7 +2875,7 @@ function esc(t){ return String(t).replace(/[&<>"']/g, function(c){
    2026-12-20再調査の対応表（全587曲: 両方172／YouTubeのみ275／
    ニコニコのみ49／どちらもなし91）から、リンクがある496曲だけを収録。
    曲名はYouTube優先（無ければニコニコ）で直接その動画へ飛び、
-   曲名の横には全タブ共通で、ある方だけ「YouTube」「ニコニコ動画」
+   曲名の下には全タブ共通で、ある方だけ「YouTube」「ニコニコ動画」
    ボタンを並べる（両方ある曲は両方、片方だけの曲は片方だけ）。
    対応表に無い曲・公式動画が確認できない曲はリンクなし（検索リンクは使わない）。
    表記ゆれは matchKey（NFKC・かな統一・記号除去・Arrange ver.除去）で吸収する。 */
@@ -2888,7 +2980,7 @@ function songLinkHTML(title, useCo){
     '」の公式動画を' + plat + 'で開く（新しいタブ）">' + esc(title) + "</a>";
 }
 /* 全タブ共通: あるプラットフォーム分だけ「YouTube」「ニコニコ動画」
-   ボタンを曲名の横に並べる（両方ある曲は両方、片方だけの曲は片方だけ） */
+   ボタンを曲名の下に並べる（両方ある曲は両方、片方だけの曲は片方だけ） */
 function directBtnsHTML(title, useCo){
   var pair = songVideoPair(title) || (useCo ? coVideoPair(title) : null);
   if (!pair) return "";
@@ -3536,7 +3628,8 @@ function renderRanking(){
     box.innerHTML = list.slice(0, rankLimit).map(function(t){
       var r = rankOf[t];
       var lives = songLives[t].map(function(li){
-        return "<b>" + esc(LIVES[li].t) + "</b>（" + esc(LIVES[li].d) + "）";
+        return "<b>" + esc(LIVES[li].t) + '</b><span class="nb">（' +
+          esc(LIVES[li].d) + "）</span>";
       }).join("、");
       return '<details class="rank-item"><summary class="rank-row' + (r <= 3 ? " top" + r : "") + '">' +
           '<span class="rank-no">' + r + "</span>" +
@@ -4093,9 +4186,11 @@ function songFirstLastHTML(t){
   if (!idx || !idx.length) return "";
   var f = LIVES[idx[0]], l = LIVES[idx[idx.length - 1]];
   if (idx[0] === idx[idx.length - 1])
-    return '<span class="fl">初披露・最後の披露：' + esc(f.d) + "「" + esc(f.t) + "」<br></span>";
-  return '<span class="fl">初披露：' + esc(f.d) + "「" + esc(f.t) + "」／最後の披露：" +
-         esc(l.d) + "「" + esc(l.t) + "」<br></span>";
+    return '<span class="fl">初披露・最後の披露：<span class="nb">' + esc(f.d) +
+      "</span>「" + esc(f.t) + "」<br></span>";
+  return '<span class="fl">初披露：<span class="nb">' + esc(f.d) + "</span>「" +
+         esc(f.t) + '」／最後の披露：<span class="nb">' + esc(l.d) +
+         "</span>「" + esc(l.t) + "」<br></span>";
 }
 
 /* ---------- 共演者ランキング ----------
