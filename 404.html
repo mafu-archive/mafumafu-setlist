@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ページが見つかりません｜まふまふ ライブセトリ（非公式）</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f8fdd'/%3E%3Cpath d='M42 12v26.2a9 9 0 1 1-4-7.6V20l14-4v14.2a9 9 0 1 1-4-7.6V12z' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eaf2fa; --card:#ffffff; --ink:#1c2a47; --sub:#5b6d8c; --line:#d3e2f0;
+  --sky:#3d9be9; --sky-deep:#1f7fd0; --red:#e5484d;
+  --shadow:0 10px 30px rgba(31,90,150,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1425; --card:#16233d; --ink:#eaf2fc; --sub:#a3b6d4; --line:#2a3d63;
+    --sky:#5db2f2; --sky-deep:#8fc9f7; --red:#ff7a7e;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100svh; display:grid; place-items:center;
+  padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  color:var(--ink); background:var(--bg);
+  font-family:"Noto Sans JP",system-ui,sans-serif; text-align:center;
+}
+.card{
+  max-width:520px; width:100%; background:var(--card); border:1px solid var(--line);
+  border-radius:22px; box-shadow:var(--shadow); padding:40px 28px 34px;
+}
+.note{margin:0 0 4px; font-size:13px; font-weight:700; letter-spacing:.35em; text-indent:.35em; color:var(--sky-deep)}
+.code{margin:0; font-size:72px; font-weight:800; line-height:1.1}
+.code .dot{color:var(--red)}
+h1{margin:6px 0 0; font-size:21px; font-weight:800}
+p.lead{margin:14px 0 0; color:var(--sub); font-size:14.5px; line-height:1.85}
+a.top{
+  display:inline-block; margin-top:26px; padding:13px 30px; border-radius:999px;
+  background:var(--sky); color:#fff; font-weight:800; font-size:15px; text-decoration:none;
+}
+a.top:hover,a.top:focus-visible{background:var(--sky-deep)}
+.foot{margin:26px 0 0; font-size:12px; color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="note">LIVE SETLIST ARCHIVE</p>
+  <p class="code">404<span class="dot">.</span></p>
+  <h1>ページが見つかりません</h1>
+  <p class="lead">お探しのページは移動したか、URLが間違っているかもしれません。<br>トップページから、歴代ライブのセトリやランキングをご覧ください。</p>
+  <a class="top" href="https://mafu-archive.github.io/mafumafu-setlist/">トップページへ戻る</a>
+  <p class="foot">まふまふライブセトリ記録（非公式ファンサイト）</p>
+</main>
+</body>
+</html>
