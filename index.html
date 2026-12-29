@@ -17,7 +17,10 @@
 <title>まふまふ ライブセトリ｜歴代セットリストまとめ（非公式）</title>
 <meta name="description" content="あのライブで何を歌ったか、どの曲を一番歌ってきたか。まふまふの歴代セトリを集計した非公式サイトです。">
 <link rel="canonical" href="https://mafu-archive.github.io/mafumafu-setlist/">
-<meta name="theme-color" content="#eef3f9">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f8fdd'/%3E%3Cpath d='M42 12v26.2a9 9 0 1 1-4-7.6V20l14-4v14.2a9 9 0 1 1-4-7.6V12z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f8fdd'/%3E%3Cpath d='M42 12v26.2a9 9 0 1 1-4-7.6V20l14-4v14.2a9 9 0 1 1-4-7.6V12z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -1598,6 +1601,277 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
 .cd-badge{background:rgba(8,47,84,.35);border-color:rgba(255,255,255,.75)}
 .cd-days{background:rgba(8,47,84,.28)}
 .cd-meta{opacity:1}
+
+/* ===== 垢抜けリデザイン（ベントーグリッド＋ピル型ナビ） =====
+   機能・データ・カテゴリ色はそのまま。白い角丸カード、薄い境界線、
+   柔らかい影、余白とタイポグラフィの階層で統一し、モーションは
+   主役（ヒーローの光）と操作フィードバックだけに絞る。 */
+:root{
+  --bg:#f5f7fa; --bg2:#edf1f6; --card:#ffffff; --card2:#f4f7fb;
+  --ink:#182233; --sub:#4d5d73; --line:#e2e8f1;
+  --shadow:0 1px 2px rgba(24,34,51,.04),0 12px 32px -12px rgba(24,34,51,.12);
+  --shadow-soft:0 1px 2px rgba(24,34,51,.04),0 8px 24px -10px rgba(24,34,51,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --bg:#0d1524; --bg2:#0a101d; --card:#16233a; --card2:#1b2a45;
+  --ink:#e9f0fa; --sub:#aebdd4; --line:#2a3c5c;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -12px rgba(0,0,0,.5);
+  --shadow-soft:0 1px 2px rgba(0,0,0,.25),0 8px 24px -10px rgba(0,0,0,.45);
+}
+body{
+  background:
+    radial-gradient(820px 380px at 88% -120px, rgba(47,143,221,.13), transparent 62%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 360px);
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="dark"] body{background:
+  radial-gradient(820px 380px at 88% -120px, rgba(47,143,221,.18), transparent 62%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 360px)}
+h1,h2,h3,h4,.stat b,.match-stat b,.rank-count,.co-count,.cd-days b,
+.live-date b,.drawer-site,.cd-name{
+  font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.stat b,.match-stat b,.rank-count,.co-count,.cd-days b,.vrank-count,
+.year-row .n,.live-count{font-variant-numeric:tabular-nums}
+::selection{background:rgba(47,143,221,.28)}
+:focus-visible{outline:2px solid var(--sky-deep);outline-offset:2px}
+
+/* --- ヒーロー：タイトルカード＋統計カードのベントー --- */
+.hero,.top-tools{max-width:980px;margin-left:auto;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:14px;align-items:stretch;text-align:left;padding:22px 0 0;overflow:visible}
+.beams{display:none}
+.hero-main{position:relative;overflow:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:32px 34px 28px;display:flex;flex-direction:column;justify-content:center}
+/* 主役の演出はここだけ：ゆっくり漂う淡い光 */
+.hero-main::before{content:"";position:absolute;inset:auto -90px -130px auto;
+  width:300px;height:300px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(47,143,221,.22),rgba(47,143,221,0) 68%);
+  animation:hero-glow 14s var(--ease) infinite alternate}
+.hero-main::after{content:"";position:absolute;inset:-120px auto auto -70px;
+  width:230px;height:230px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,79,87,.10),rgba(217,79,87,0) 68%)}
+@keyframes hero-glow{from{transform:translate(0,0) scale(1)}to{transform:translate(-36px,-22px) scale(1.12)}}
+.hero-main>*{position:relative;z-index:1}
+.hero .note{font-size:11.5px;letter-spacing:.32em;text-indent:0;margin:0 0 12px;color:var(--sky-deep)}
+.hero h1{font-size:clamp(32px,4.6vw,46px);font-weight:900;line-height:1.22;letter-spacing:.01em}
+.hero p.lead{margin:14px 0 0;max-width:34em;font-size:14.5px;line-height:1.9;color:var(--sub)}
+.fan-note{margin:16px 0 0;font-size:11.5px;line-height:1.8;color:var(--sub)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow-soft);padding:20px 20px 16px;
+  display:flex;flex-direction:column;justify-content:center;text-align:left;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.stat::before{content:"";width:22px;height:4px;border-radius:99px;margin-bottom:12px;background:var(--sky)}
+.stat:nth-child(2)::before{background:var(--red)}
+.stat:nth-child(3)::before{background:var(--mint)}
+.stat:nth-child(4)::before{background:var(--gold)}
+.stat b{font-size:34px;font-weight:900;color:var(--ink)!important;letter-spacing:.01em}
+.stat b small{font-size:14px;font-weight:700;color:var(--sub);margin-left:3px}
+.stat span{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--sub)}
+@media (hover:hover){.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+
+/* --- カウントダウン：濃紺の主役カード --- */
+.top-tools{margin-top:14px}
+.countdown{border-radius:24px;padding:20px 24px;gap:18px;
+  background:linear-gradient(118deg,#10263f,#145f9e 72%);
+  box-shadow:var(--shadow);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease)}
+@media (hover:hover){.countdown:hover{transform:translateY(-2px);filter:brightness(1.04)}}
+.countdown:active{transform:scale(.995)}
+.cd-badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cd-name{font-size:17.5px;font-weight:900;letter-spacing:.01em}
+.cd-days{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;padding:10px 18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cd-days b{font-size:36px;font-weight:900}
+
+/* --- 本体カードとピル型タブ --- */
+.layout{grid-template-columns:minmax(0,980px);margin-top:14px}
+.panel-card{border-radius:24px;box-shadow:var(--shadow);padding:18px 22px 26px}
+.tabs{position:sticky;top:12px;z-index:60;margin:0 0 6px;padding:6px;gap:4px;
+  background:var(--card2);border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tab{flex:1 1 auto;justify-content:center;background:transparent;border:0;
+  border-radius:999px;padding:11px 14px;font-size:14.5px;font-weight:700;color:var(--sub);
+  min-height:44px;transition:background .28s var(--ease),color .28s var(--ease),transform .18s var(--ease)}
+.tab:hover{color:var(--ink)}
+.tab:active{transform:scale(.97)}
+#tabradio-lives:checked~.tabs .tab[for="tabradio-lives"],
+#tabradio-ranking:checked~.tabs .tab[for="tabradio-ranking"],
+#tabradio-unperformed:checked~.tabs .tab[for="tabradio-unperformed"],
+#tabradio-venues:checked~.tabs .tab[for="tabradio-venues"],
+#tabradio-stats:checked~.tabs .tab[for="tabradio-stats"]{
+  background:var(--ink)!important;color:var(--card)!important;
+  box-shadow:0 6px 16px -6px rgba(24,34,51,.45)}
+.panel h2{font-size:22px;font-weight:900;letter-spacing:.01em;margin:20px 0 6px}
+.panel .desc{font-size:13.5px;line-height:1.85;color:var(--sub);margin-bottom:18px;max-width:52em}
+.panel,.subpanel{animation:panel-in .38s var(--ease)}
+@keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* サブタブも同じピル言語に */
+.subtabs{top:84px;margin:0 0 18px;padding:5px;gap:4px;width:fit-content;max-width:100%;
+  background:var(--card2);border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.subtab{background:transparent;border:0;border-radius:999px;padding:8px 16px;
+  font-size:13.5px;font-weight:700;color:var(--sub);min-height:38px;
+  transition:background .28s var(--ease),color .28s var(--ease),transform .18s var(--ease)}
+.subtab:hover{color:var(--ink)}
+.subtab:active{transform:scale(.97)}
+.subtab .cnt{opacity:.65;font-variant-numeric:tabular-nums}
+#statsradio-year:checked~.subtabs .subtab[for="statsradio-year"],
+#statsradio-position:checked~.subtabs .subtab[for="statsradio-position"],
+#statsradio-co:checked~.subtabs .subtab[for="statsradio-co"],
+#statsradio-timeline:checked~.subtabs .subtab[for="statsradio-timeline"],
+#statsradio-attended:checked~.subtabs .subtab[for="statsradio-attended"],
+#rankradio-ranking:checked~.subtabs .subtab[for="rankradio-ranking"],
+#rankradio-released:checked~.subtabs .subtab[for="rankradio-released"],
+#livesradio-past:checked~.subtabs .subtab[for="livesradio-past"],
+#livesradio-upcoming:checked~.subtabs .subtab[for="livesradio-upcoming"],
+#venueradio-map:checked~.subtabs .subtab[for="venueradio-map"],
+#venueradio-ranking:checked~.subtabs .subtab[for="venueradio-ranking"],
+#venueradio-list:checked~.subtabs .subtab[for="venueradio-list"],
+#venueradio-online:checked~.subtabs .subtab[for="venueradio-online"],
+#unpradio-unperformed:checked~.subtabs .subtab[for="unpradio-unperformed"],
+#unpradio-rare:checked~.subtabs .subtab[for="unpradio-rare"]{
+  background:var(--ink)!important;color:var(--card)!important;
+  box-shadow:0 5px 14px -6px rgba(24,34,51,.45)}
+
+/* --- チップ・検索・ボタン --- */
+.chip{background:var(--card);border:1px solid var(--line);padding:8px 15px;
+  font-size:13.5px;font-weight:700;color:var(--sub);min-height:38px;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .18s var(--ease)}
+.chip:hover{border-color:#b9c6d8;color:var(--ink)}
+label.chip:active,.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+#released-source-chips .chip[aria-pressed="true"],
+#unperf-source-chips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.search{border:1px solid var(--line);border-radius:14px;background:var(--card2);
+  padding:13px 16px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.search:focus{outline:none;border-color:var(--sky);background:var(--card);
+  box-shadow:0 0 0 4px rgba(47,143,221,.16)}
+.sort-select,.rel-select-row select{border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.more-btn{border:1px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--ink);font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  transition:background .25s var(--ease),color .25s var(--ease),transform .18s var(--ease)}
+.more-btn:hover{background:var(--ink);color:var(--card)}
+.more-btn:active{transform:scale(.99)}
+.ext-btn{transition:border-color .22s var(--ease),background .22s var(--ease),transform .18s var(--ease)}
+.ext-btn:active{transform:scale(.95)}
+.util-group{border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-soft);padding:4px}
+.util-group button{transition:background .25s var(--ease),color .25s var(--ease)}
+.util-group button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+#theme-toggle{border:1px solid var(--line);box-shadow:var(--shadow-soft);
+  transition:border-color .25s var(--ease),color .25s var(--ease),transform .18s var(--ease)}
+#theme-toggle:active{transform:scale(.96)}
+.share-x{transition:background .25s var(--ease),transform .18s var(--ease)}
+.share-x:active{transform:scale(.97)}
+html[data-theme="dark"] .chip:hover{border-color:#43597a}
+html[data-theme="dark"] .more-btn:hover{background:var(--ink);color:var(--card)}
+
+/* --- カード全般：白地・薄い境界線・角丸18〜20px --- */
+.live{border-radius:18px;margin-bottom:10px;
+  transition:border-color .28s var(--ease),box-shadow .28s var(--ease)}
+@media (hover:hover){.live:hover{border-color:#c6d2e2;box-shadow:var(--shadow-soft)}
+  html[data-theme="dark"] .live:hover{border-color:#3a507a}}
+.live-head{padding:16px 18px 16px 24px}
+.live-date{border-radius:12px;padding:8px 10px}
+.live-meta b{font-size:15.5px;font-weight:700}
+.live-count{border:1px solid var(--line);background:var(--card2);color:var(--sub)}
+.setlist-wrap{padding:2px 20px 16px}
+.setlist li{border-bottom:1px solid var(--line)}
+.setlist li:last-child{border-bottom:0}
+.setlist .num{background:var(--card2);border-color:transparent}
+details.live[open]>.setlist-wrap,details.rank-item[open]>.rank-detail,
+details.rare-item[open]>.rare-detail,details.venue-item[open]>.venue-lives,
+details.vrank-item[open]>.vrank-detail{animation:panel-in .32s var(--ease)}
+.song-card,.pos-box,.co-list li,.timeline li,.venue-item,.rare-item,
+.match-stat,.rel-hierarchy,.excluded-box,.venue-separate,.attend-list{
+  border-radius:18px;background:var(--card);box-shadow:var(--shadow-soft)}
+.song-card{padding:18px}
+.pos-box{padding:18px}
+.co-list li{padding:14px 16px}
+.timeline li{padding:15px 18px;background:var(--card)}
+.match-stat{padding:16px 8px 13px}
+.match-stat b{font-size:27px;font-weight:900}
+.venue-map-wrap{border-radius:20px;background:var(--card2)}
+.region-chip{background:var(--card);border:1px solid var(--line);color:var(--sub);
+  transition:background .25s var(--ease),color .25s var(--ease),transform .18s var(--ease)}
+.region-chip:active{transform:scale(.96)}
+#rv-all:checked~.region-nav .region-chip[for="rv-all"],
+#rv-hokkaido-tohoku:checked~.region-nav .region-chip[for="rv-hokkaido-tohoku"],
+#rv-kanto:checked~.region-nav .region-chip[for="rv-kanto"],
+#rv-chubu:checked~.region-nav .region-chip[for="rv-chubu"],
+#rv-kinki:checked~.region-nav .region-chip[for="rv-kinki"],
+#rv-chugoku-shikoku:checked~.region-nav .region-chip[for="rv-chugoku-shikoku"],
+#rv-kyushu-okinawa:checked~.region-nav .region-chip[for="rv-kyushu-okinawa"]{
+  background:var(--ink)!important;border-color:var(--ink)!important;color:var(--card)!important}
+.venue-chip{transition:border-color .22s var(--ease),transform .18s var(--ease)}
+.venue-chip:active{transform:scale(.97)}
+.rank-row{padding:13px 4px;border-bottom:1px solid var(--line)}
+.rank-no{border-color:transparent;background:var(--card2)}
+.bar{height:7px;background:var(--card2);border:0}
+.rank-count{font-weight:900}
+.year-bar{border:0;background:var(--card2);border-radius:99px}
+.co-bar{background:var(--card2)}
+.rate-bar{border:0;background:var(--card2)}
+.stats-sec h3,.subpanel>h3{font-size:18px;font-weight:900;letter-spacing:.01em}
+.rel-item{border-bottom:1px solid var(--line)}
+.rare-chip{background:var(--card2);border-color:transparent}
+.empty{border-radius:18px;background:var(--card2)}
+.changelog,.disclaimer,.privacy{border-radius:20px;box-shadow:var(--shadow-soft);padding:20px 22px}
+.site-foot{max-width:980px}
+footer{margin-top:36px}
+
+/* 行ったライブ：チェックで進捗が分かるフィードバック */
+.attend-item{border-radius:12px;padding:8px 10px;margin:0 -10px;
+  transition:background .28s var(--ease)}
+.attend-item:has(>input:checked){background:rgba(47,143,221,.10)}
+.attend-item:has(>input:checked) .t{font-weight:700}
+.attend-item input{transition:transform .2s var(--ease)}
+.attend-item input:active{transform:scale(1.25)}
+
+/* メニューまわり */
+html.js #menu-btn{border-radius:50%;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow-soft)}
+.d-nav-item{border-radius:14px;transition:background .22s var(--ease)}
+#to-top{background:var(--ink);color:var(--card);box-shadow:var(--shadow);
+  transition:transform .25s var(--ease)}
+#to-top:active{transform:scale(.92)}
+
+/* --- スマホ --- */
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:14px}
+  .hero-main{padding:26px 24px 22px;border-radius:22px}
+  .stats{gap:10px}
+  .stat{padding:16px 16px 13px;border-radius:18px}
+  .stat b{font-size:28px}
+  .countdown{padding:16px 18px;border-radius:22px}
+  .panel-card{padding:14px 14px 22px;border-radius:22px}
+  .tabs{top:8px;border-radius:26px;padding:5px}
+  .tab{flex:1 1 30%;padding:10px 8px;font-size:13.5px}
+  .subtabs{top:112px;border-radius:24px;width:auto}
+  .subtab{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:13px}
+  .live-head{padding:14px 14px 14px 20px}
+  .setlist-wrap{padding:2px 14px 14px}
+  .panel h2{font-size:20px;margin-top:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 12px 48px}
+  .tabs{margin:0 0 6px}
+  .subtabs{margin:0 0 14px}
+}
+/* 動きを減らす設定では演出を止める */
+@media (prefers-reduced-motion:reduce){
+  .hero-main::before{animation:none}
+  .panel,.subpanel,details.live[open]>.setlist-wrap,
+  details.rank-item[open]>.rank-detail,details.rare-item[open]>.rare-detail,
+  details.venue-item[open]>.venue-lives,details.vrank-item[open]>.vrank-detail{animation:none}
+  *{transition:none!important}
+}
 </style>
 
 </head>
@@ -1631,10 +1905,12 @@ h1,h2,h3,h4,.hero p.lead,.fan-note,.cd-name,.live-meta b,.rank-main b,
   <header class="hero">
     
     <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-main">
     <p class="note">LIVE SETLIST ARCHIVE</p>
     <h1>まふまふ <span class="accent">ライブセトリ</span><span class="dot">.</span></h1>
     <p class="lead" data-en="What did he sing at that live? Which song has he performed the most? Setlists from Mafumafu&#x27;s solo shows, After the Rain and Somausa, from 2011 to December 2026."><span class="nb">あのライブで何を歌ったか、</span><span class="nb">どの曲を一番歌ってきたか。</span><span class="nb">まふまふ単独公演はもちろん、</span><span class="nb">After the Rainや</span><span class="nb">そまうさのセットリストも、</span><span class="nb">2011年から2026年12月まで</span><span class="nb">まとめました。</span></p>
     <p class="fan-note" data-en="Unofficial fan site&lt;br&gt;*Compiled from public sources; some information may be incorrect.">非公式ファンサイトです<br><span class="nb">※公開情報をもとにまとめた記録のため、</span><span class="nb">内容に誤りがある場合があります。</span></p>
+    </div>
     <div class="stats" id="stats"><div class="stat"><b>88<small data-en="">件</small></b><span data-en="Lives listed">掲載ライブ</span></div><div class="stat"><b>1,448<small data-en="">曲</small></b><span data-en="Total songs performed">延べ歌唱曲数</span></div><div class="stat"><b>358<small data-en="">曲</small></b><span data-en="Songs performed live">ライブで披露された曲</span></div><div class="stat"><b>192<small data-en="">曲</small></b><span data-en="Songs never performed live">ライブ未披露曲</span></div></div>
   </header>
 
@@ -4752,6 +5028,37 @@ Array.prototype.forEach.call(document.querySelectorAll('input[name="main-tab"]')
 });
 if ("inert" in drawer) drawer.inert = true;
 syncCurrent();
+})();
+</script>
+
+<script>
+/* ヒーローの統計数値を控えめにカウントアップする（JS有効時のみ）。
+   最終値はHTMLに書かれた数値そのもので、動きを減らす設定では何もしない。 */
+(function(){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var nums = document.querySelectorAll("#stats .stat b");
+  if (!nums.length || !window.requestAnimationFrame) return;
+  var items = [];
+  Array.prototype.forEach.call(nums, function(b){
+    var node = b.firstChild;
+    if (!node || node.nodeType !== 3) return;
+    var target = parseInt(node.nodeValue.replace(/[^0-9]/g, ""), 10);
+    if (!isFinite(target) || target <= 0) return;
+    items.push({ node: node, target: target, text: node.nodeValue });
+  });
+  if (!items.length) return;
+  var DURATION = 950, start = null;
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function frame(now){
+    if (start === null) start = now;
+    var t = Math.min((now - start) / DURATION, 1);
+    var eased = 1 - Math.pow(1 - t, 3);
+    items.forEach(function(it){
+      it.node.nodeValue = t >= 1 ? it.text : fmt(Math.round(it.target * eased));
+    });
+    if (t < 1) window.requestAnimationFrame(frame);
+  }
+  window.requestAnimationFrame(frame);
 })();
 </script>
 
